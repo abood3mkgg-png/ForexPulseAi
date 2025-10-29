@@ -1,19 +1,164 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Markdown from '../components/Markdown.astro';
-
-const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
-
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
-`;
+const isArabic = Astro.url.searchParams.get('lang') === 'ar';
 ---
 
-<Layout title="Welcome to Astro.">
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
-    <Markdown content={explainer} class="mb-10 text-lg" />
-    <p>
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg sm:min-w-64">Read the Docs</a>
-    </p>
-</Layout>
+<!DOCTYPE html>
+<html lang={isArabic ? "ar" : "en"} dir={isArabic ? "rtl" : "ltr"}>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ForexPulse AI - الأخبار المؤثرة أولاً بأول</title>
+  
+  <script src="https://cdn.onesignal.com/sdks/OneSignalSDK.js" async=""></script>
+  <script is:inline>
+    window.OneSignal = window.OneSignal || [];
+    OneSignal.push(function() {
+      OneSignal.init({
+        appId: "98fe7546-9b39-4d48-a506-81383a8d0e8d",
+      });
+    });
+  </script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;600;700&display=swap');
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', 'Inter', sans-serif;
+      background: linear-gradient(145deg, #0f172a, #1e293b);
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 2.6em;
+      margin-bottom: 10px;
+      color: #38bdf8;
+    }
+
+    p {
+      font-size: 1.2em;
+      max-width: 600px;
+      margin: 10px auto 30px;
+      line-height: 1.6;
+    }
+
+    .email-form {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    input[type="email"] {
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: none;
+      width: 260px;
+      font-size: 1em;
+    }
+
+    button {
+      background: #38bdf8;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1em;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      color: white;
+      font-weight: 600;
+    }
+
+    button:hover {
+      background: #0ea5e9;
+    }
+
+    .lang-switch {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      cursor: pointer;
+      background: #1e293b;
+      color: #38bdf8;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.9em;
+      border: 1px solid #38bdf8;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 15px;
+      font-size: 0.9em;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="lang-switch" onclick="toggleLang()">English</div>
+
+  <div id="content-ar">
+    <h1>📈 ForexPulse AI</h1>
+    <p>نظام ذكاء اصطناعي يرصد الأخبار المؤثرة على سوق الفوركس لحظة بلحظة.<br>
+    فعّل الإشعارات الآن لتكون أول من يعرف قبل تحرك السوق!</p>
+
+    <form class="email-form" onsubmit="saveEmail(event)">
+      <input type="email" id="email" placeholder="ادخل بريدك الإلكتروني" required>
+      <button type="submit">اشترك الآن</button>
+    </form>
+
+    <button onclick="OneSignal.push(() => OneSignal.showNativePrompt())">🔔 تفعيل الإشعارات</button>
+  </div>
+
+  <div id="content-en" style="display:none;">
+    <h1>📈 ForexPulse AI</h1>
+    <p>An AI-powered system that detects impactful Forex news in real time.<br>
+    Enable alerts and stay ahead of the market.</p>
+
+    <form class="email-form" onsubmit="saveEmail(event)">
+      <input type="email" id="email-en" placeholder="Enter your email address" required>
+      <button type="submit">Subscribe Now</button>
+    </form>
+
+    <button onclick="OneSignal.push(() => OneSignal.showNativePrompt())">🔔 Enable Notifications</button>
+  </div>
+
+  <footer>© 2025 ForexPulse AI. All Rights Reserved.</footer>
+
+  <script is:inline>
+    function toggleLang() {
+      const ar = document.getElementById('content-ar');
+      const en = document.getElementById('content-en');
+      const switchBtn = document.querySelector('.lang-switch');
+      if (ar.style.display === 'none') {
+        ar.style.display = 'block';
+        en.style.display = 'none';
+        switchBtn.textContent = 'English';
+        document.body.dir = 'rtl';
+      } else {
+        ar.style.display = 'none';
+        en.style.display = 'block';
+        switchBtn.textContent = 'العربية';
+        document.body.dir = 'ltr';
+      }
+    }
+
+    function saveEmail(event) {
+      event.preventDefault();
+      const email = event.target.querySelector('input').value;
+      console.log("📧 Email saved:", email);
+      alert('تم الاشتراك بنجاح! ✅');
+      event.target.reset();
+    }
+  </script>
+</body>
+</html>
